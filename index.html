@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartFlash - Adaptive Learning Tool</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="logo-container">
+                <i class="fas fa-brain logo-icon"></i>
+                <h1 class="logo">SmartFlash<span class="logo-highlight">AI</span></h1>
+            </div>
+            
+            <div class="nav-controls">
+                <div class="level-selector">
+                    <button class="level-btn active" data-level="all">All Levels</button>
+                    <button class="level-btn" data-level="basic">Basic</button>
+                    <button class="level-btn" data-level="intermediate">Intermediate</button>
+                    <button class="level-btn" data-level="advanced">Advanced</button>
+                </div>
+                
+                <div class="theme-toggle-container">
+                    <i class="fas fa-moon theme-icon"></i>
+                    <div class="theme-toggle" id="theme-toggle">
+                        <div class="theme-toggle-handle"></div>
+                    </div>
+                    <i class="fas fa-sun theme-icon"></i>
+                </div>
+                
+                <button class="nav-btn" id="progress-btn">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Progress</span>
+                </button>
+            </div>
+        </nav>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Flashcard Section -->
+            <section id="flashcard-screen" class="screen active">
+                <div class="flashcard-container">
+                    <div class="progress-indicator">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="session-progress"></div>
+                        </div>
+                        <div class="progress-text">
+                            <span>Session Progress: <strong id="session-count">0</strong>/<strong id="session-total">10</strong></span>
+                        </div>
+                    </div>
+                    
+                    <div class="stats-bar">
+                        <div class="stat-item">
+                            <i class="fas fa-fire"></i>
+                            <div>
+                                <div class="stat-value" id="streak-count">0</div>
+                                <div class="stat-label">Day Streak</div>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-star"></i>
+                            <div>
+                                <div class="stat-value" id="mastered-count">0</div>
+                                <div class="stat-label">Mastered</div>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-brain"></i>
+                            <div>
+                                <div class="stat-value" id="efficiency-score">100%</div>
+                                <div class="stat-label">Efficiency</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flashcard-wrapper">
+                        <div id="flashcard" class="flashcard">
+                            <div class="flashcard-inner">
+                                <div class="flashcard-front">
+                                    <div class="card-header">
+                                        <span class="card-level" id="card-level-front">BASIC</span>
+                                        <span class="card-topic" id="card-topic-front">HTML</span>
+                                    </div>
+                                    <div class="card-content" id="card-content-front">
+                                        Click to start learning!
+                                    </div>
+                                    <div class="card-footer">
+                                        <i class="fas fa-hand-point-up"></i>
+                                        <span>Click or press SPACE to flip</span>
+                                    </div>
+                                </div>
+                                <div class="flashcard-back">
+                                    <div class="card-header">
+                                        <span class="card-level" id="card-level-back">BASIC</span>
+                                        <span class="card-topic" id="card-topic-back">HTML</span>
+                                    </div>
+                                    <div class="card-content" id="card-content-back">
+                                        Welcome to SmartFlash! This is where the answer appears.
+                                    </div>
+                                    <div class="difficulty-rating">
+                                        <p>How difficult was this?</p>
+                                        <div class="difficulty-buttons">
+                                            <button class="difficulty-btn easy" data-difficulty="easy">
+                                                <i class="fas fa-smile"></i>
+                                                <span>Easy</span>
+                                            </button>
+                                            <button class="difficulty-btn medium" data-difficulty="medium">
+                                                <i class="fas fa-meh"></i>
+                                                <span>Medium</span>
+                                            </button>
+                                            <button class="difficulty-btn hard" data-difficulty="hard">
+                                                <i class="fas fa-frown"></i>
+                                                <span>Hard</span>
+                                            </button>
+                                            <button class="difficulty-btn unknown" data-difficulty="unknown">
+                                                <i class="fas fa-question"></i>
+                                                <span>Don't Know</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card-controls">
+                            <button id="flip-btn" class="btn btn-secondary">
+                                <i class="fas fa-sync-alt"></i>
+                                <span>Flip Card (SPACE)</span>
+                            </button>
+                            <!-- Added Next Button -->
+                            <button id="next-btn" class="btn btn-primary" style="display: none;">
+                                <i class="fas fa-arrow-right"></i>
+                                <span>Next (N)</span>
+                            </button>
+                            <button id="skip-btn" class="btn btn-outline">
+                                <i class="fas fa-forward"></i>
+                                <span>Skip (S)</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="session-info">
+                        <div class="info-box">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <div class="info-title">Next Review</div>
+                                <div class="info-value" id="next-review">In 1 day</div>
+                            </div>
+                        </div>
+                        <div class="info-box">
+                            <i class="fas fa-chart-bar"></i>
+                            <div>
+                                <div class="info-title">Adaptive Learning</div>
+                                <div class="info-value" id="adaptive-status">Active</div>
+                            </div>
+                        </div>
+                        <div class="info-box">
+                            <i class="fas fa-bolt"></i>
+                            <div>
+                                <div class="info-title">Session Cards</div>
+                                <div class="info-value" id="session-stats">0 easy, 0 hard</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Progress Screen -->
+            <section id="progress-screen" class="screen">
+                <div class="progress-container">
+                    <div class="progress-header">
+                        <h2><i class="fas fa-chart-line"></i> Learning Analytics</h2>
+                        <button id="back-btn" class="btn btn-outline">
+                            <i class="fas fa-arrow-left"></i>
+                            <span>Back to Study</span>
+                        </button>
+                    </div>
+                    
+                    <div class="progress-grid">
+                        <div class="progress-card">
+                            <h3><i class="fas fa-tachometer-alt"></i> Mastery Overview</h3>
+                            <div class="mastery-stats">
+                                <div class="mastery-item">
+                                    <div class="mastery-label">Total Mastery</div>
+                                    <div class="mastery-value" id="total-mastery">0%</div>
+                                    <div class="mastery-bar">
+                                        <div class="mastery-fill" id="mastery-fill-total"></div>
+                                    </div>
+                                </div>
+                                <div class="mastery-breakdown">
+                                    <div class="breakdown-item">
+                                        <div class="breakdown-label">Easy</div>
+                                        <div class="breakdown-value" id="easy-count">0</div>
+                                        <div class="breakdown-bar easy-bar"></div>
+                                    </div>
+                                    <div class="breakdown-item">
+                                        <div class="breakdown-label">Medium</div>
+                                        <div class="breakdown-value" id="medium-count">0</div>
+                                        <div class="breakdown-bar medium-bar"></div>
+                                    </div>
+                                    <div class="breakdown-item">
+                                        <div class="breakdown-label">Hard</div>
+                                        <div class="breakdown-value" id="hard-count">0</div>
+                                        <div class="breakdown-bar hard-bar"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="progress-card">
+                            <h3><i class="fas fa-calendar-check"></i> Study Calendar</h3>
+                            <div class="calendar">
+                                <div class="calendar-header">
+                                    <button id="prev-month"><i class="fas fa-chevron-left"></i></button>
+                                    <h4 id="current-month">December 2023</h4>
+                                    <button id="next-month"><i class="fas fa-chevron-right"></i></button>
+                                </div>
+                                <div class="calendar-grid" id="calendar-grid">
+                                    <!-- Calendar will be generated by JS -->
+                                </div>
+                                <div class="calendar-legend">
+                                    <div class="legend-item">
+                                        <div class="legend-color easy-color"></div>
+                                        <span>Easy Day</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <div class="legend-color medium-color"></div>
+                                        <span>Medium Day</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <div class="legend-color hard-color"></div>
+                                        <span>Hard Day</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="progress-card full-width">
+                            <h3><i class="fas fa-history"></i> Learning History</h3>
+                            <div class="history-container">
+                                <div class="history-stats">
+                                    <div class="history-stat">
+                                        <div class="history-value" id="total-studied">0</div>
+                                        <div class="history-label">Total Studied</div>
+                                    </div>
+                                    <div class="history-stat">
+                                        <div class="history-value" id="avg-difficulty">0.0</div>
+                                        <div class="history-label">Avg Difficulty</div>
+                                    </div>
+                                    <div class="history-stat">
+                                        <div class="history-value" id="best-streak">0</div>
+                                        <div class="history-label">Best Streak</div>
+                                    </div>
+                                    <div class="history-stat">
+                                        <div class="history-value" id="learning-speed">0%</div>
+                                        <div class="history-label">Learning Speed</div>
+                                    </div>
+                                </div>
+                                <div class="history-list" id="history-list">
+                                    <!-- History items will be added by JS -->
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="progress-card">
+                            <h3><i class="fas fa-trophy"></i> Achievements</h3>
+                            <div class="badges-container" id="badges-container">
+                                <!-- Badges will be added by JS -->
+                            </div>
+                            <div class="achievement-stats">
+                                <div class="achievement-stat">
+                                    <div class="achievement-value" id="unlocked-badges">0</div>
+                                    <div class="achievement-label">Unlocked</div>
+                                </div>
+                                <div class="achievement-stat">
+                                    <div class="achievement-value" id="total-badges">8</div>
+                                    <div class="achievement-label">Total</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="progress-card">
+                            <h3><i class="fas fa-sliders-h"></i> Adaptive Settings</h3>
+                            <div class="settings-container">
+                                <div class="setting-item">
+                                    <label for="session-size">Session Size</label>
+                                    <input type="range" id="session-size" min="5" max="30" value="10">
+                                    <span id="session-size-value">10 cards</span>
+                                </div>
+                                <div class="setting-item">
+                                    <label for="hard-frequency">Hard Card Frequency</label>
+                                    <input type="range" id="hard-frequency" min="1" max="5" value="3">
+                                    <span id="hard-frequency-value">3x More</span>
+                                </div>
+                                <div class="setting-item">
+                                    <label for="easy-delay">Easy Card Delay</label>
+                                    <input type="range" id="easy-delay" min="1" max="7" value="3">
+                                    <span id="easy-delay-value">3 days</span>
+                                </div>
+                                <button id="reset-adaptive" class="btn btn-danger">
+                                    <i class="fas fa-redo"></i>
+                                    <span>Reset Adaptive Data</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <!-- Celebration Modal -->
+        <div id="celebration-modal" class="modal">
+            <div class="modal-content">
+                <div class="celebration-header">
+                    <i class="fas fa-trophy celebration-icon"></i>
+                    <h3>Achievement Unlocked!</h3>
+                    <span class="close-modal">&times;</span>
+                </div>
+                <div class="celebration-body">
+                    <div class="badge-celebration" id="badge-celebration">
+                        <div class="badge-icon-large">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h4 id="achievement-title">First Step</h4>
+                        <p id="achievement-desc">Master your first flashcard</p>
+                    </div>
+                    <div class="celebration-animation" id="celebration-animation">
+                        <!-- Animation elements will be added by JS -->
+                    </div>
+                </div>
+                <button id="close-celebration" class="btn btn-primary">Continue Learning</button>
+            </div>
+        </div>
+        
+        <!-- Notification -->
+        <div id="notification" class="notification">
+            <i class="fas fa-check-circle notification-icon"></i>
+            <span id="notification-text">Card marked as Easy</span>
+        </div>
+        
+        <!-- Bird Animation Container -->
+        <div id="bird-container"></div>
+        
+        <!-- Updated Keyboard Shortcuts -->
+        <div class="keyboard-hint">
+            <strong>Shortcuts:</strong> SPACE - Flip, N - Next, 1-4 - Rate Difficulty, S - Skip, ESC - Back
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
